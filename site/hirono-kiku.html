@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>広野を聴く | 黄色い小鳥</title>
+<meta content="広野町で収録した音を、地図上のスポットから聴けるインタラクティブページ。黄色い小鳥による『広野を聴く』ページです。" name="description"/>
+<style>
+:root{
+  --ink:#10201d;--ink-2:#18332d;--forest:#0d3b32;--forest-2:#175448;
+  --sage:#a7b8ae;--ivory:#f6f3ec;--paper:#fcfaf6;--white:#fff;
+  --gold:#c6a35b;--gold-light:#e8d7ad;--muted:#6c7773;
+  --line:rgba(16,32,29,.12);--line-dark:rgba(255,255,255,.16);
+  --shadow-sm:0 12px 36px rgba(13,34,29,.08);--shadow-lg:0 34px 90px rgba(13,34,29,.15);
+  --radius-sm:14px;--radius-md:22px;--radius-lg:34px;--max:1240px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--ivory);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;font-weight:400;line-height:1.9;letter-spacing:.025em;overflow-x:hidden}body::selection{background:var(--gold-light);color:var(--ink)}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit}.container{width:min(calc(100% - 40px),var(--max));margin:0 auto}.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:none}
+.site-header{position:fixed;inset:0 0 auto;z-index:100;border-bottom:1px solid transparent;transition:.3s ease}.site-header.scrolled{background:rgba(246,243,236,.92);backdrop-filter:blur(18px);border-color:var(--line);box-shadow:0 10px 30px rgba(13,34,29,.06)}.nav{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:13px;color:var(--white)}.site-header.scrolled .brand{color:var(--ink)}.brand-mark{width:44px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--white);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(0,0,0,.18)}.brand-mark img{width:100%;height:100%;object-fit:cover}.brand-copy{display:grid;line-height:1.1}.brand-copy strong{font-size:.98rem;letter-spacing:.08em}.brand-copy span{margin-top:5px;opacity:.62;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase}.nav-links{display:flex;align-items:center;gap:28px;color:rgba(255,255,255,.78)}.site-header.scrolled .nav-links{color:var(--muted)}.nav-links a{position:relative;padding:6px 0;font-size:.76rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .25s ease}.nav-links a:hover::after{right:0}.nav-cta{padding:11px 16px!important;border:1px solid rgba(255,255,255,.28);border-radius:999px}.site-header.scrolled .nav-cta{border-color:var(--line);color:var(--ink)}.nav-cta::after{display:none}.menu-button{display:none;border:0;background:transparent;color:var(--white);font-size:1.4rem;cursor:pointer}.site-header.scrolled .menu-button{color:var(--ink)}
+.hero{position:relative;min-height:78svh;display:grid;align-items:end;overflow:hidden;color:var(--white);background:linear-gradient(90deg,rgba(6,24,20,.94),rgba(6,24,20,.76) 52%,rgba(6,24,20,.3)),linear-gradient(to top,rgba(6,24,20,.66),transparent 52%),var(--hero-image,linear-gradient(135deg,#102d27,#0d3b32));background-size:cover;background-position:center}.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 85%);opacity:.42}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:64px;align-items:end;padding:180px 0 86px}.hero-grid-single,.hero-grid　hero-grid-single{grid-template-columns:1fr}.hero-copy{max-width:860px}.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px;color:var(--gold-light);font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}h1,h2,h3{margin:0;line-height:1.14;letter-spacing:-.04em}h1{max-width:12em;font-size:clamp(3rem,6vw,6rem);font-weight:800}.lead{max-width:67ch;margin:28px 0 0;color:rgba(255,255,255,.82);font-size:1.04rem;font-weight:500}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:13px 21px;border:1px solid transparent;border-radius:999px;font-size:.88rem;font-weight:700;transition:.2s ease}.button:hover{transform:translateY(-2px)}.button-primary{color:var(--ink);background:var(--gold-light);box-shadow:0 14px 34px rgba(0,0,0,.18)}.button-secondary{color:var(--white);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:42px;border-top:1px solid rgba(255,255,255,.18)}.metric-card{padding:22px 24px 0 0}.metric-card strong{display:block;color:var(--gold-light);font-family:Georgia,serif;font-size:1.9rem;font-weight:500}.metric-card p{margin:6px 0 0;color:rgba(255,255,255,.6);font-size:.78rem}
+.section{padding:110px 0}.section:nth-of-type(odd):not(.hero){background:var(--paper)}.section-head{display:grid;grid-template-columns:.43fr .57fr;gap:54px;align-items:end;margin-bottom:52px}.section-head>div{display:contents}.section-head h2{font-size:clamp(2.25rem,4.2vw,4.4rem);font-weight:700}.section-head h2::before{display:block;margin-bottom:13px;color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.section-head p{margin:0;color:var(--muted);font-size:1.02rem;font-weight:500}.grid-2{display:grid;grid-template-columns:1.04fr .96fr;gap:22px;align-items:stretch}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.panel,.image-card,.timeline-card,.feature-card,.effect-card,.info-card,.spot-list-card,.map-card{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);box-shadow:var(--shadow-sm)}.panel,.timeline-card,.feature-card,.effect-card,.info-card,.spot-list-card{padding:clamp(28px,4vw,44px)}.panel h3,.timeline-card>h3,.feature-card h3,.effect-card h3,.spot-list-card h3{font-size:1.3rem;font-weight:800}.panel p,.feature-card p,.effect-card p,.timeline-item p,.info-card p,.spot-item p{color:var(--muted)}.bullet-list,.feature-list{padding-left:1.2em;color:var(--muted)}.image-card{padding:16px}.image-frame{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:16px;background:linear-gradient(135deg,#dfe7e2,#b8c9bf)}.image-frame img{width:100%;height:100%;object-fit:cover}.image-placeholder{position:absolute;inset:0;place-items:center;padding:28px;text-align:center;color:var(--muted);font-weight:700}.caption,.note{margin:12px 4px 0;color:var(--muted);font-size:.88rem}.feature-number,.effect-number,.timeline-dot{display:grid;place-items:center;width:40px;height:40px;margin-bottom:20px;border-radius:50%;background:var(--gold-light);color:var(--forest);font-family:Georgia,serif;font-weight:700}.timeline{display:grid}.timeline-item{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}.timeline-item:last-child{border-bottom:0}.timeline-dot{margin:0}.timeline-item h3{font-size:1.05rem;font-weight:800}.feature-card,.effect-card{min-height:280px;transition:.25s ease}.feature-card:hover,.effect-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.site-footer{padding:42px 0 54px;background:var(--ink);color:rgba(255,255,255,.58)}.footer-box,.footer-grid{width:min(calc(100% - 40px),var(--max));margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.86rem}.footer-links{display:flex;gap:22px}
+@media(max-width:980px){.hero-grid,.section-head,.grid-2,.grid-3,.sound-layout{grid-template-columns:1fr}.hero-grid{gap:30px;padding-top:150px}.section-head{gap:20px}.metrics{grid-template-columns:1fr}.metric-card{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:760px){.container{width:min(calc(100% - 28px),var(--max))}.nav{min-height:74px}.brand-copy span{display:none}.menu-button{display:block}.nav-links{position:absolute;top:74px;left:14px;right:14px;display:none;padding:18px;flex-direction:column;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:18px;background:rgba(246,243,236,.98);color:var(--ink);box-shadow:var(--shadow-lg)}.nav-links.open{display:flex}.hero{min-height:82svh}.hero-grid{padding:135px 0 64px}.hero-actions{align-items:stretch;flex-direction:column}.button{width:100%}.section{padding:78px 0}.panel,.timeline-card,.feature-card,.effect-card,.info-card,.spot-list-card{padding:26px}.timeline-item{grid-template-columns:1fr}.metric-card strong{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+body.sound-page{--hero-image:url("images/hirono-seaside-railway.jpeg")}.sound-page .hero{min-height:68svh}.sound-page .section-head h2::before{content:"01 / Sound Map"}.sound-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}.map-card{padding:16px}.map-stage{position:relative;overflow:hidden;width:100%;min-height:560px;border-radius:16px;background:#dfe7e2}.map-stage #map{width:100%;height:100%;min-height:560px}.map-fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:#dfe7e2;color:var(--muted);font-weight:700}.side-stack{display:grid;gap:18px}.badge{display:inline-flex;width:max-content;margin-bottom:16px;padding:7px 12px;border-radius:999px;background:var(--gold-light);color:var(--forest);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.now-playing{display:grid;gap:10px}.now-playing-title{font-size:1.2rem;font-weight:800}.info-card audio{width:100%;margin-top:10px;accent-color:var(--forest)}.spot-list{display:grid;gap:10px;margin-top:18px}.spot-item{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;transition:.2s ease}.spot-item:hover,.spot-item.active{transform:translateY(-2px);border-color:rgba(198,163,91,.65);box-shadow:var(--shadow-sm)}.spot-item-title{font-weight:800}.spot-meta{color:var(--forest-2);font-size:.78rem;font-weight:700}.spot-item p{margin:5px 0 0;font-size:.88rem}.gm-style .gm-style-iw-c{border-radius:16px!important}.sound-page code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}
+</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="css/brand.css">
+</head>
+<body class="sound-page">
+<header class="site-header" id="header"><div class="container nav"><a aria-label="黄色い小鳥 ホーム" class="brand" href="index.html"><span class="brand-mark"><img alt="黄色い小鳥のロゴ" src="images/logo.jpg"/></span><span class="brand-copy"><strong>合同会社 黄色い小鳥</strong><span>Hirono Creative Community</span></span></a><button aria-controls="navLinks" aria-expanded="false" class="menu-button" id="menuButton">☰</button><nav aria-label="メインメニュー" class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#hirono">Hirono</a><a href="index.html#projects">Projects</a><a class="nav-cta" href="index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy reveal">
+<div class="eyebrow">Hirono Sound Map</div>
+<h1>広野を聴く。</h1>
+<p class="lead">
+            地図の上に置かれたピンをクリックすると、その場所で収録した音を再生できます。
+            風、波、人の声、生活の気配。広野町の風景を、耳からたどるためのページです。
+          </p>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-head reveal">
+<div>
+<h2>Sound Map</h2>
+<p>左の地図から音を探し、右側で説明と再生プレイヤーを確認できます。ピンを押すと、場所の説明ポップアップも表示されます。</p>
+</div>
+</div>
+<div class="sound-layout">
+<div class="map-card reveal">
+<div class="map-stage">
+<div id="map"></div>
+<div class="map-fallback" id="mapFallback">
+                Google Maps を表示できませんでした。<br/>
+                API キー、課金設定、ドメイン設定を確認してください。
+              </div>
+</div>
+<p class="note">ピン位置は JavaScript 内の <code>lat</code> と <code>lng</code> を変えるだけで調整できます。</p>
+</div>
+<div class="side-stack">
+<div class="info-card reveal">
+<div class="badge">Now Playing</div>
+<div class="now-playing">
+<div class="now-playing-title" id="nowTitle">音源を選んでください</div>
+<p id="nowDescription">地図上のピン、または下の一覧をクリックすると、場所の説明と音源がここに表示されます。</p>
+<audio controls="" id="audioPlayer" preload="none">
+<source id="audioSource" src="" type="audio/mpeg"/>
+                  お使いのブラウザは audio 要素に対応していません。
+                </audio>
+</div>
+</div>
+<div class="spot-list-card reveal">
+<h3>収録スポット一覧</h3>
+<div class="spot-list" id="spotList">
+<div class="spot-item" data-id="spot-1">
+<div class="spot-item-title">浅見川沿い</div>
+<div class="spot-meta">水辺 / 風 / 公園</div>
+<p>公園内で収録した、静かな環境音。</p>
+</div>
+<div class="spot-item" data-id="spot-2">
+<div class="spot-item-title">みかんの丘から海に向かって</div>
+<div class="spot-meta">風景 / 風音 / 遠景</div>
+<p>海の気配と風の広がりを感じるスポット。</p>
+</div>
+<div class="spot-item" data-id="spot-3">
+<div class="spot-item-title">広野駅周辺</div>
+<div class="spot-meta">駅 / 生活音 / まちなみ</div>
+<p>移動や暮らしの気配が重なる、町の玄関口。</p>
+</div>
+</div>
+<p class="note">音声ファイルは <code>audio/</code> フォルダに置き、下の JavaScript 内のファイル名を書き換えて使ってください。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div>© 2026 合同会社黄色い小鳥</div><div class="footer-links"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div></div></footer>
+<script>
+const header=document.getElementById('header');const menuButton=document.getElementById('menuButton');const navLinks=document.getElementById('navLinks');const setHeader=()=>header.classList.toggle('scrolled',window.scrollY>28);setHeader();window.addEventListener('scroll',setHeader,{passive:true});menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰'});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰'}));
+
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const spotData = {
+      'spot-1': {
+        title: '浅見川沿い',
+        description: '水辺の気配や風の流れを感じられる、夏の浅見川沿いです',
+        file: 'audio/202407031438_37.2054095_140.9949832.mp3',
+        lat: 37.2054095,
+        lng: 140.9949832,
+        meta: '川辺 / 風 / 公園'
+      },
+      'spot-2': {
+        title: 'みかんの丘から海に向かって',
+        description: 'みかんの丘の頂上からは、みかんの木に囲まれながら海を見渡すことができます。',
+        file: 'audio/202407031712_37.2140931_140.9929515.mp3',
+        lat: 37.2140931,
+        lng: 140.9929515,
+        meta: '風景 / 風音 / 遠景'
+      },
+      'spot-3': {
+        title: '広野駅周辺',
+        description: '人の動きや列車の気配など、町の生活感を感じやすい場所です。',
+        file: 'audio/hirono-station.mp3',
+        lat: 37.2118,
+        lng: 141.0007,
+        meta: '駅 / 生活音 / まちなみ'
+      }
+    };
+
+    const mapStyles = [
+      {"elementType":"geometry","stylers":[{"color":"#ebe3cd"}]},
+      {"elementType":"labels.text.fill","stylers":[{"color":"#523735"}]},
+      {"elementType":"labels.text.stroke","stylers":[{"color":"#f5f1e6"}]},
+      {"featureType":"administrative","elementType":"geometry.stroke","stylers":[{"color":"#c9b2a6"}]},
+      {"featureType":"administrative.land_parcel","elementType":"geometry.stroke","stylers":[{"color":"#dcd2be"}]},
+      {"featureType":"administrative.land_parcel","elementType":"labels","stylers":[{"visibility":"off"}]},
+      {"featureType":"administrative.land_parcel","elementType":"labels.text.fill","stylers":[{"color":"#ae9e90"}]},
+      {"featureType":"landscape.natural","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},
+      {"featureType":"poi","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},
+      {"featureType":"poi","elementType":"labels.text","stylers":[{"visibility":"off"}]},
+      {"featureType":"poi","elementType":"labels.text.fill","stylers":[{"color":"#93817c"}]},
+      {"featureType":"poi.business","stylers":[{"visibility":"off"}]},
+      {"featureType":"poi.park","elementType":"geometry.fill","stylers":[{"color":"#a5b076"}]},
+      {"featureType":"poi.park","elementType":"labels.text","stylers":[{"visibility":"off"}]},
+      {"featureType":"poi.park","elementType":"labels.text.fill","stylers":[{"color":"#447530"}]},
+      {"featureType":"road","elementType":"geometry","stylers":[{"color":"#f5f1e6"}]},
+      {"featureType":"road.arterial","elementType":"geometry","stylers":[{"color":"#fdfcf8"}]},
+      {"featureType":"road.highway","elementType":"geometry","stylers":[{"color":"#f8c967"}]},
+      {"featureType":"road.highway","elementType":"geometry.stroke","stylers":[{"color":"#e9bc62"}]},
+      {"featureType":"road.highway.controlled_access","elementType":"geometry","stylers":[{"color":"#e98d58"}]},
+      {"featureType":"road.highway.controlled_access","elementType":"geometry.stroke","stylers":[{"color":"#db8555"}]},
+      {"featureType":"road.local","elementType":"labels","stylers":[{"visibility":"off"}]},
+      {"featureType":"road.local","elementType":"labels.text.fill","stylers":[{"color":"#806b63"}]},
+      {"featureType":"transit.line","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},
+      {"featureType":"transit.line","elementType":"labels.text.fill","stylers":[{"color":"#8f7d77"}]},
+      {"featureType":"transit.line","elementType":"labels.text.stroke","stylers":[{"color":"#ebe3cd"}]},
+      {"featureType":"transit.station","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},
+      {"featureType":"water","elementType":"geometry.fill","stylers":[{"color":"#b9d3c2"}]},
+      {"featureType":"water","elementType":"labels.text.fill","stylers":[{"color":"#92998d"}]}
+    ];
+
+    const nowTitle = document.getElementById('nowTitle');
+    const nowDescription = document.getElementById('nowDescription');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioSource = document.getElementById('audioSource');
+    const spotItems = document.querySelectorAll('.spot-item');
+    const mapFallback = document.getElementById('mapFallback');
+
+    let map;
+    let infoWindow;
+    let markers = {};
+
+    function setActiveList(id) {
+      spotItems.forEach(item => item.classList.toggle('active', item.dataset.id === id));
+    }
+
+    function selectSpot(id, autoplay = true) {
+      const spot = spotData[id];
+      if (!spot) return;
+
+      nowTitle.textContent = spot.title;
+      nowDescription.textContent = spot.description;
+      audioSource.src = spot.file;
+      audioPlayer.load();
+      setActiveList(id);
+
+      if (autoplay) {
+        audioPlayer.play().catch(() => {});
+      }
+    }
+
+    function openMarkerInfo(id) {
+      const spot = spotData[id];
+      const marker = markers[id];
+      if (!spot || !marker || !infoWindow) return;
+
+      infoWindow.setContent(`
+        <div style="max-width:240px; padding:12px 14px; font-family:Inter, 'Noto Sans JP', sans-serif;">
+          <div style="font-weight:800; margin-bottom:6px; color:#1b2430;">${spot.title}</div>
+          <div style="font-size:12px; font-weight:700; color:#285b51; margin-bottom:6px;">${spot.meta}</div>
+          <div style="color:#667085; line-height:1.7; font-size:14px;">${spot.description}</div>
+        </div>
+      `);
+      infoWindow.open(map, marker);
+    }
+
+    function initMap() {
+      try {
+        map = new google.maps.Map(document.getElementById('map'), {
+          center: { lat: 37.215, lng: 140.97 },
+          zoom: 13,
+          styles: mapStyles,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: true,
+          zoomControl: true,
+          clickableIcons: false
+        });
+
+        infoWindow = new google.maps.InfoWindow();
+
+        Object.entries(spotData).forEach(([id, spot], index) => {
+          const marker = new google.maps.Marker({
+            position: { lat: spot.lat, lng: spot.lng },
+            map,
+            title: spot.title,
+            animation: google.maps.Animation.DROP,
+            zIndex: 100 + index
+          });
+
+          marker.addListener('click', () => {
+            openMarkerInfo(id);
+            selectSpot(id, true);
+          });
+
+          markers[id] = marker;
+        });
+
+        mapFallback.style.display = 'none';
+      } catch (e) {
+        mapFallback.style.display = 'grid';
+      }
+    }
+
+    window.initMap = initMap;
+    window.gm_authFailure = function() {
+      mapFallback.style.display = 'grid';
+    };
+
+    spotItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const id = item.dataset.id;
+        selectSpot(id, true);
+        openMarkerInfo(id);
+        if (markers[id] && map) {
+          map.panTo(markers[id].getPosition());
+        }
+      });
+    });
+  </script>
+<script async="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBwKty5byNrmRfzoxlZn-srBlZU5Mc2Vhg&amp;callback=initMap"></script>
+</body>
+</html>
